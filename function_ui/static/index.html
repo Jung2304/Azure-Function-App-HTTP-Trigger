@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Azure Function UI</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">HTTP TRIGGER CLIENT</p>
+        <h1>Azure Function UI</h1>
+        <p class="intro">Call your configured Azure Functions and inspect their responses.</p>
+      </header>
+
+      <section class="card request-card" aria-labelledby="request-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">REQUEST</p>
+            <h2 id="request-title">Function input</h2>
+          </div>
+          <span class="badge method-badge" id="method-badge">GET</span>
+        </div>
+
+        <div class="method-picker" role="group" aria-label="HTTP method">
+          <button class="method-option active" type="button" data-method="GET" aria-pressed="true">GET</button>
+          <button class="method-option" type="button" data-method="POST" aria-pressed="false">POST</button>
+        </div>
+
+        <form id="function-form">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter a name" required autocomplete="name">
+          <p class="field-help" id="name-help">The value is sent as the Function's name query parameter.</p>
+
+          <div class="age-field" id="age-field" hidden>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="0" step="1" placeholder="Enter an age">
+            <p class="field-help">The value is sent in the JSON request body.</p>
+          </div>
+
+          <button class="submit-button" id="submit-button" type="submit">Call Azure Function</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="card response-card" aria-labelledby="response-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">RESPONSE</p>
+            <h2 id="response-title">Function output</h2>
+          </div>
+          <span class="badge status-badge idle" id="status-badge">Not called</span>
+        </div>
+
+        <div class="metrics" aria-live="polite">
+          <div class="metric">
+            <span class="metric-label">HTTP STATUS</span>
+            <span class="metric-value" id="http-status">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">DURATION</span>
+            <span class="metric-value" id="duration">—</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">CONTENT TYPE</span>
+            <span class="metric-value" id="content-type">—</span>
+          </div>
+        </div>
+
+        <pre class="response-body" id="response-body" aria-live="polite">The Function response will appear here.</pre>
+      </section>
+
+      <p class="security-note">Your Function key is sent only by this local server and is never exposed to the browser.</p>
+    </main>
+  </body>
+</html>
